@@ -1,15 +1,18 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Room } from "@/lib/rooms";
 
 export default function RoomCard({ room }: { room: Room }) {
   return (
     <div className="group bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-      {/* Image placeholder */}
-      <div className="relative h-72 bg-taupe/20 overflow-hidden">
-        <div className="absolute inset-0 flex items-center justify-center text-taupe/40 font-serif text-xl">
-          {room.name}
-        </div>
-        <div className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/10 transition-colors" />
+      {/* Image */}
+      <div className="relative h-72 overflow-hidden">
+        <Image
+          src={room.images[0]}
+          alt={`${room.name} — ${room.subtitle}`}
+          fill
+          className="object-cover group-hover:scale-105 transition-transform duration-500"
+        />
       </div>
 
       <div className="p-8">

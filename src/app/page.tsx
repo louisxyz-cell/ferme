@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import BookingWidget from "@/components/BookingWidget";
 import RoomCard from "@/components/RoomCard";
@@ -7,7 +8,14 @@ export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative h-[90vh] min-h-[600px] bg-taupe/20 flex items-center justify-center">
+      <section className="relative h-[90vh] min-h-[600px] flex items-center justify-center">
+        <Image
+          src="/images/hero-ferme.jpg"
+          alt="La Ferme — maison d'hôtes de charme en Provence"
+          fill
+          className="object-cover"
+          priority
+        />
         <div className="hero-overlay absolute inset-0" />
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center text-white z-10 px-6">
@@ -37,11 +45,13 @@ export default function Home() {
       {/* L'Esprit section */}
       <section className="py-32 px-6">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-          {/* Image placeholder */}
-          <div className="h-96 bg-taupe/15 flex items-center justify-center">
-            <span className="text-taupe/40 font-serif text-lg">
-              Photo de la ferme
-            </span>
+          <div className="relative h-96 overflow-hidden">
+            <Image
+              src="/images/facade-principale.jpg"
+              alt="Façade en pierre de la ferme avec volets provençaux"
+              fill
+              className="object-cover"
+            />
           </div>
           <div>
             <h2 className="font-serif text-3xl md:text-4xl text-charcoal mb-6">
@@ -103,11 +113,30 @@ export default function Home() {
               trésors de notre région.
             </p>
           </div>
-          <div className="h-96 bg-taupe/15 flex items-center justify-center">
-            <span className="text-taupe/40 font-serif text-lg">
-              Photo de la Provence
-            </span>
+          <div className="relative h-96 overflow-hidden">
+            <Image
+              src="/images/jardin-provence.jpg"
+              alt="Jardin provençal de La Ferme"
+              fill
+              className="object-cover"
+            />
           </div>
+        </div>
+      </section>
+
+      {/* Detail images band */}
+      <section className="grid grid-cols-2 md:grid-cols-4 h-64">
+        <div className="relative">
+          <Image src="/images/facade-detail.jpg" alt="Détail façade" fill className="object-cover" />
+        </div>
+        <div className="relative">
+          <Image src="/images/fenetre-volets.jpg" alt="Fenêtre aux volets verts" fill className="object-cover" />
+        </div>
+        <div className="relative hidden md:block">
+          <Image src="/images/facade-fleurs.jpg" alt="Façade fleurie" fill className="object-cover" />
+        </div>
+        <div className="relative hidden md:block">
+          <Image src="/images/ferme-exterieur.jpg" alt="Vue extérieure" fill className="object-cover" />
         </div>
       </section>
     </>

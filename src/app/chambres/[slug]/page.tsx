@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { rooms, getRoomBySlug } from "@/lib/rooms";
@@ -32,8 +33,15 @@ export default async function RoomDetailPage({
 
   return (
     <>
-      {/* Hero image placeholder */}
-      <section className="h-[50vh] min-h-[400px] bg-taupe/20 relative flex items-end">
+      {/* Hero image */}
+      <section className="h-[50vh] min-h-[400px] relative flex items-end">
+        <Image
+          src={room.images[0]}
+          alt={`${room.name} — ${room.subtitle}`}
+          fill
+          className="object-cover"
+          priority
+        />
         <div className="hero-overlay absolute inset-0" />
         <div className="relative z-10 p-8 md:p-16">
           <h1 className="font-serif text-4xl md:text-5xl text-white mb-2">
@@ -82,11 +90,13 @@ export default async function RoomDetailPage({
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 {room.images.map((img, i) => (
-                  <div
-                    key={i}
-                    className="h-48 bg-taupe/15 flex items-center justify-center"
-                  >
-                    <span className="text-taupe/40 text-sm">Photo {i + 1}</span>
+                  <div key={i} className="relative h-48 overflow-hidden">
+                    <Image
+                      src={img}
+                      alt={`${room.name} — photo ${i + 1}`}
+                      fill
+                      className="object-cover hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
                 ))}
               </div>

@@ -31,7 +31,7 @@ export const rooms: Room[] = [
       "Wi-Fi gratuit",
       "Climatisation",
     ],
-    images: ["/images/capucine-1.jpg", "/images/capucine-2.jpg"],
+    images: ["/images/fenetre-volets.jpg", "/images/facade-detail.jpg"],
   },
   {
     slug: "clarisse",
@@ -53,7 +53,7 @@ export const rooms: Room[] = [
       "Wi-Fi gratuit",
       "Climatisation",
     ],
-    images: ["/images/clarisse-1.jpg", "/images/clarisse-2.jpg"],
+    images: ["/images/facade-fleurs.jpg", "/images/ferme-facade-verte.jpg"],
   },
 ];
 
