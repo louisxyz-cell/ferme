@@ -8,8 +8,8 @@ export default function Footer() {
         <div>
           <h3 className="font-serif text-2xl text-ivory mb-4">La Ferme</h3>
           <p className="text-sm leading-relaxed">
-            Maison d&apos;hôtes de charme au coeur de la Provence.
-            Béton ciré, zellige et laiton brossé pour un séjour
+            Maison d&apos;hôtes de charme à Forcalquier, Haute-Provence.
+            6 hébergements, piscine et terrasses privées pour un séjour
             d&apos;exception.
           </p>
         </div>
@@ -41,7 +41,7 @@ export default function Footer() {
             Contact
           </h4>
           <ul className="space-y-2 text-sm">
-            <li>La Ferme, Provence, France</li>
+            <li>La Ferme, Forcalquier, Haute-Provence</li>
             <li>contact@laferme-provence.com</li>
             <li>+33 (0)4 00 00 00 00</li>
           </ul>

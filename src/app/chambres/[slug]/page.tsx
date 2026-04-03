@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { rooms, getRoomBySlug } from "@/lib/rooms";
+import { rooms, getRoomBySlug, seasonPricing } from "@/lib/rooms";
 
 export function generateStaticParams() {
   return rooms.map((r) => ({ slug: r.slug }));
@@ -30,6 +30,8 @@ export default async function RoomDetailPage({
   const { slug } = await params;
   const room = getRoomBySlug(slug);
   if (!room) notFound();
+
+  const pricing = seasonPricing[room.slug];
 
   return (
     <>
@@ -83,7 +85,7 @@ export default async function RoomDetailPage({
               </ul>
             </div>
 
-            {/* Gallery placeholder */}
+            {/* Gallery */}
             <div>
               <h3 className="font-serif text-xl text-charcoal mb-4">
                 Galerie
@@ -111,8 +113,7 @@ export default async function RoomDetailPage({
                 <p className="font-serif text-3xl text-charcoal">
                   {room.pricePerNight}&euro;
                   <span className="text-sm font-sans text-charcoal-light">
-                    {" "}
-                    / nuit
+                    {" "}/ nuit
                   </span>
                 </p>
               </div>
@@ -120,7 +121,38 @@ export default async function RoomDetailPage({
               <div className="text-sm text-charcoal-light space-y-1">
                 <p>Surface : {room.surface} m&sup2;</p>
                 <p>Capacité : {room.capacity} personne{room.capacity > 1 ? "s" : ""}</p>
+                {room.hasTerrasse && <p>Terrasse privée</p>}
+                {room.quantity > 1 && <p>{room.quantity} chambres de ce type</p>}
               </div>
+
+              {/* Season pricing table */}
+              {pricing && (
+                <div>
+                  <p className="text-xs tracking-wider uppercase text-charcoal mb-2">
+                    Tarifs par saison
+                  </p>
+                  <table className="w-full text-sm">
+                    <tbody>
+                      <tr className="border-b border-taupe/10">
+                        <td className="py-1.5 text-charcoal-light">Haute saison</td>
+                        <td className="py-1.5 text-right">{pricing.haute}&euro;</td>
+                      </tr>
+                      <tr className="border-b border-taupe/10">
+                        <td className="py-1.5 text-charcoal-light">Juin &amp; Sept.</td>
+                        <td className="py-1.5 text-right">{pricing.epauleHaute}&euro;</td>
+                      </tr>
+                      <tr className="border-b border-taupe/10">
+                        <td className="py-1.5 text-charcoal-light">Moyenne saison</td>
+                        <td className="py-1.5 text-right">{pricing.moyenne}&euro;</td>
+                      </tr>
+                      <tr>
+                        <td className="py-1.5 text-charcoal-light">Basse saison</td>
+                        <td className="py-1.5 text-right">{pricing.basse}&euro;</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              )}
 
               <Link
                 href={`/reservation?room=${room.slug}`}

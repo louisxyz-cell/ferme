@@ -18,18 +18,21 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "La Ferme | Maison d'hôtes de charme en Provence",
+    default: "La Ferme | Maison d'hôtes de charme à Forcalquier, Provence",
     template: "%s | La Ferme",
   },
   description:
-    "Maison d'hôtes de charme au coeur de la Provence. Chambres raffinées, matériaux nobles et authenticité provençale. Réservez votre séjour.",
+    "Maison d'hôtes de charme à Forcalquier, Haute-Provence. 6 hébergements raffinés avec piscine, terrasses privées et vue sur les collines. Réservez votre séjour.",
   keywords: [
-    "hôtel Provence",
-    "maison d'hôtes Provence",
-    "chambre d'hôtes charme",
-    "hébergement Provence",
+    "hôtel Forcalquier",
+    "maison d'hôtes Forcalquier",
+    "chambre d'hôtes Provence",
+    "hébergement Forcalquier",
     "séjour Provence",
+    "gîte Forcalquier",
     "la ferme provence",
+    "maison d'hôtes piscine Provence",
+    "Haute-Provence hébergement",
   ],
   openGraph: {
     title: "La Ferme | Maison d'hôtes de charme en Provence",

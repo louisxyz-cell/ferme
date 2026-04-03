@@ -23,7 +23,7 @@ export default function Home() {
               La Ferme
             </h1>
             <p className="text-lg md:text-xl font-light tracking-wide mb-8 text-white/90">
-              Maison d&apos;hôtes de charme en Provence
+              Maison d&apos;hôtes de charme à Forcalquier
             </p>
             <Link
               href="/reservation"
@@ -82,8 +82,9 @@ export default function Home() {
               Nos Chambres
             </h2>
             <p className="text-charcoal-light max-w-xl mx-auto">
-              Deux univers raffinés, entre inspiration contemporaine et douceur
-              de vivre provençale.
+              Six hébergements raffinés &mdash; chambres avec terrasse, suite
+              premium et gîte indépendant &mdash; entre inspiration
+              contemporaine et douceur de vivre provençale.
             </p>
           </div>
 
@@ -91,6 +92,15 @@ export default function Home() {
             {rooms.map((room) => (
               <RoomCard key={room.slug} room={room} />
             ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <Link
+              href="/chambres"
+              className="text-sm tracking-wide text-gold border border-gold px-8 py-3 hover:bg-gold hover:text-white transition-colors"
+            >
+              Voir tous nos hébergements
+            </Link>
           </div>
         </div>
       </section>
@@ -103,14 +113,18 @@ export default function Home() {
               La Provence
             </h2>
             <p className="text-charcoal-light leading-relaxed mb-4">
-              Lavande, oliviers et cigales &mdash; la Provence est un art de
-              vivre. Depuis La Ferme, explorez les marchés colorés, les villages
-              perchés et les paysages baignés de lumière.
+              À Forcalquier, au coeur de la Haute-Provence, La Ferme est le
+              point de départ idéal pour explorer les marchés colorés, les
+              villages perchés et les paysages baignés de lumière.
             </p>
-            <p className="text-charcoal-light leading-relaxed">
+            <p className="text-charcoal-light leading-relaxed mb-4">
               Randonnées dans le Luberon, dégustation de vins, visite de
               bastides historiques... Nous vous guiderons pour découvrir les
               trésors de notre région.
+            </p>
+            <p className="text-charcoal-light leading-relaxed">
+              Après une journée d&apos;exploration, détendez-vous au bord de
+              notre piscine de 11 mètres, face aux collines provençales.
             </p>
           </div>
           <div className="relative h-96 overflow-hidden">

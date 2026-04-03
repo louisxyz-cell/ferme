@@ -8,52 +8,138 @@ export interface Room {
   pricePerNight: number;
   amenities: string[];
   images: string[];
+  quantity: number;
+  hasTerrasse: boolean;
 }
+
+export interface SeasonPricing {
+  haute: number;
+  epauleHaute: number;
+  moyenne: number;
+  basse: number;
+}
+
+export const seasonPricing: Record<string, SeasonPricing> = {
+  "chambre-a": { haute: 348, epauleHaute: 276, moyenne: 216, basse: 156 },
+  "chambre-b": { haute: 283, epauleHaute: 224, moyenne: 176, basse: 127 },
+  "chambre-c": { haute: 450, epauleHaute: 357, moyenne: 279, basse: 202 },
+  "gite-d": { haute: 406, epauleHaute: 322, moyenne: 252, basse: 182 },
+};
 
 export const rooms: Room[] = [
   {
-    slug: "capucine",
-    name: "Capucine",
-    subtitle: "Suite avec salon",
+    slug: "chambre-a",
+    name: "Chambre A",
+    subtitle: "Chambre avec terrasse privée",
     description:
-      "La suite Capucine vous accueille dans un espace généreux mêlant chambre et salon. Mobilier chiné, béton ciré, robinetterie en laiton brossé et carrelage zellige composent un décor raffiné, où chaque détail évoque le charme authentique de la Provence. Profitez d'un lit king-size Tediber, d'une salle de bains avec douche italienne et d'un coin salon pour vous détendre.",
+      "Trois chambres de 24m² avec terrasse privée offrant une vue imprenable sur la campagne provençale. Un espace lumineux et raffiné où se mêlent béton ciré, zellige et bois de cyprès. Lit king-size Tediber, linge en percale de coton Bonsoirs, salle de bains avec douche italienne et robinetterie or brossé Agostini. La terrasse privée prolonge le séjour en plein air, face aux collines de Forcalquier.",
     capacity: 2,
-    surface: 30,
-    pricePerNight: 180,
+    surface: 24,
+    pricePerNight: 240,
+    quantity: 3,
+    hasTerrasse: true,
     amenities: [
-      "Lit king-size 160x200",
-      "Salon privé",
+      "Lit king-size 160x200 Tediber",
+      "Terrasse privée",
       "Douche italienne",
-      "Robinetterie or brossé",
-      "Linge de lit en percale de coton",
+      "Robinetterie or brossé Agostini",
+      "Linge de lit percale de coton Bonsoirs",
+      "Miroir LED chauffant",
       "Produits d'accueil",
       "Sèche-cheveux",
-      "Wi-Fi gratuit",
+      "Wi-Fi haut débit",
       "Climatisation",
+      "Coffre-fort",
+      "Accès piscine",
     ],
     images: ["/images/fenetre-volets.jpg", "/images/facade-detail.jpg"],
   },
   {
-    slug: "clarisse",
-    name: "Clarisse",
-    subtitle: "Chambre de charme",
+    slug: "chambre-b",
+    name: "Chambre B",
+    subtitle: "Chambre cosy",
     description:
-      "La chambre Clarisse allie simplicité et élégance dans un écrin de matériaux nobles. Lit double confortable, grande salle de bains avec douche italienne et vue sur la campagne provençale. Les finitions en zellige, béton ciré et bois de cyprès créent une atmosphère douce et apaisante.",
+      "Une chambre intime de 20 à 24m², cocon de douceur au coeur de la ferme. Matériaux nobles et design soigné pour un séjour paisible. Lit king-size, salle de bains avec douche italienne et finitions en zellige. L'ambiance mêle le charme des murs en pierre de la bâtisse provençale à un confort hôtelier contemporain.",
     capacity: 2,
-    surface: 20,
-    pricePerNight: 140,
+    surface: 22,
+    pricePerNight: 195,
+    quantity: 1,
+    hasTerrasse: false,
     amenities: [
-      "Lit double 160x200",
-      "Grande salle de bains",
+      "Lit king-size 160x200 Tediber",
       "Douche italienne",
-      "Robinetterie or brossé",
-      "Linge de lit en percale de coton",
+      "Robinetterie or brossé Agostini",
+      "Linge de lit percale de coton Bonsoirs",
+      "Miroir LED chauffant",
       "Produits d'accueil",
       "Sèche-cheveux",
-      "Wi-Fi gratuit",
+      "Wi-Fi haut débit",
       "Climatisation",
+      "Coffre-fort",
+      "Accès piscine",
     ],
     images: ["/images/facade-fleurs.jpg", "/images/ferme-facade-verte.jpg"],
+  },
+  {
+    slug: "chambre-c",
+    name: "Chambre C",
+    subtitle: "Suite premium avec terrasse",
+    description:
+      "Notre suite de 35m² avec terrasse privée, l'hébergement le plus spacieux de la maison. Un vaste espace baigné de lumière provençale, avec coin salon, dressing ouvert en béton ciré et bois, et une salle de bains généreuse. La terrasse offre un panorama exceptionnel sur les collines et les champs de lavande. Mobilier chiné, lampes design &Tradition et Gubi, tapis en jute naturel.",
+    capacity: 2,
+    surface: 35,
+    pricePerNight: 310,
+    quantity: 1,
+    hasTerrasse: true,
+    amenities: [
+      "Lit king-size 160x200 Tediber",
+      "Grande terrasse privée",
+      "Coin salon",
+      "Dressing ouvert",
+      "Douche italienne",
+      "Robinetterie or brossé Agostini",
+      "Linge de lit percale de coton Bonsoirs",
+      "Miroir LED chauffant",
+      "Lampe Gravity Gubi",
+      "Télévision 43\"",
+      "Produits d'accueil",
+      "Sèche-cheveux",
+      "Wi-Fi haut débit",
+      "Climatisation",
+      "Coffre-fort",
+      "Accès piscine",
+    ],
+    images: ["/images/ferme-exterieur.jpg", "/images/jardin-arbres.jpg"],
+  },
+  {
+    slug: "gite-d",
+    name: "Gîte D",
+    subtitle: "Gîte indépendant",
+    description:
+      "Un gîte indépendant de 40m² pour un séjour en totale autonomie. Entrée privée, coin cuisine équipé, espace salon et chambre séparée. L'idéal pour des séjours prolongés ou pour ceux qui cherchent davantage d'intimité. Finitions haut de gamme identiques aux chambres : béton ciré, zellige, robinetterie or brossé, literie Tediber. Profitez du jardin privatif tout en ayant accès à la piscine et aux espaces communs.",
+    capacity: 3,
+    surface: 40,
+    pricePerNight: 280,
+    quantity: 1,
+    hasTerrasse: true,
+    amenities: [
+      "Lit king-size 160x200 Tediber",
+      "Entrée indépendante",
+      "Coin cuisine équipé",
+      "Salon privé",
+      "Douche italienne",
+      "Robinetterie or brossé Agostini",
+      "Linge de lit percale de coton Bonsoirs",
+      "Miroir LED chauffant",
+      "Télévision 43\"",
+      "Produits d'accueil",
+      "Sèche-cheveux",
+      "Wi-Fi haut débit",
+      "Climatisation",
+      "Coffre-fort",
+      "Accès piscine",
+    ],
+    images: ["/images/hero-ferme.jpg", "/images/jardin-provence.jpg"],
   },
 ];
 
