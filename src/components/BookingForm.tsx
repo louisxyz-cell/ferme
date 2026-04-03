@@ -61,14 +61,18 @@ export default function BookingForm() {
   if (submitted) {
     return (
       <div className="max-w-2xl mx-auto text-center py-20">
-        <div className="font-serif text-3xl text-charcoal mb-4">
-          Demande envoyée !
-        </div>
-        <p className="text-charcoal-light leading-relaxed">
-          Merci {form.guest_name}, votre demande de réservation pour la chambre{" "}
-          <strong>{selectedRoom?.name}</strong> du {form.check_in} au{" "}
-          {form.check_out} a bien été envoyée. Nous vous contacterons
-          rapidement par email pour confirmer votre séjour.
+        <p className="text-[10px] tracking-luxury uppercase text-gold-accent mb-6">
+          Confirmation
+        </p>
+        <h2 className="font-serif text-4xl font-light text-cream mb-6">
+          Demande envoyée
+        </h2>
+        <div className="divider mx-auto mb-8" />
+        <p className="text-[14px] text-cream/50 leading-relaxed">
+          Merci {form.guest_name}, votre demande de réservation pour{" "}
+          <strong className="text-cream/70">{selectedRoom?.name}</strong> du{" "}
+          {form.check_in} au {form.check_out} a bien été envoyée. Nous vous
+          contacterons rapidement pour confirmer votre séjour.
         </p>
       </div>
     );
@@ -76,50 +80,53 @@ export default function BookingForm() {
 
   const today = new Date().toISOString().split("T")[0];
 
+  const inputClass =
+    "w-full bg-transparent border border-cream/15 px-4 py-3 text-[13px] text-cream focus:outline-none focus:border-gold-accent transition-colors";
+  const labelClass =
+    "block text-[10px] tracking-luxury uppercase text-cream/40 mb-2";
+
   return (
     <form onSubmit={handleSubmit} className="max-w-2xl mx-auto">
       {/* Step indicators */}
-      <div className="flex items-center justify-center gap-4 mb-12">
+      <div className="flex items-center justify-center gap-6 mb-16">
         {[1, 2, 3].map((s) => (
-          <div key={s} className="flex items-center gap-2">
+          <div key={s} className="flex items-center gap-3">
             <div
-              className={`w-8 h-8 rounded-full flex items-center justify-center text-sm ${
+              className={`w-8 h-8 flex items-center justify-center text-[11px] border ${
                 step >= s
-                  ? "bg-gold text-white"
-                  : "bg-taupe/20 text-charcoal-light"
+                  ? "border-gold-accent text-gold-accent"
+                  : "border-cream/15 text-cream/30"
               }`}
             >
               {s}
             </div>
             <span
-              className={`text-xs tracking-wide hidden sm:block ${
-                step >= s ? "text-charcoal" : "text-charcoal-light"
+              className={`text-[10px] tracking-luxury uppercase hidden sm:block ${
+                step >= s ? "text-cream/60" : "text-cream/20"
               }`}
             >
               {s === 1 ? "Séjour" : s === 2 ? "Coordonnées" : "Confirmation"}
             </span>
-            {s < 3 && <div className="w-8 h-px bg-taupe/30" />}
+            {s < 3 && <div className="w-6 h-px bg-cream/10" />}
           </div>
         ))}
       </div>
 
-      {/* Step 1: Room & dates */}
+      {/* Step 1 */}
       {step === 1 && (
         <div className="space-y-6">
           <div>
-            <label className="block text-xs tracking-wider uppercase text-charcoal-light mb-2">
-              Chambre
-            </label>
+            <label className={labelClass}>Hébergement</label>
             <select
               value={form.room_slug}
               onChange={(e) => update("room_slug", e.target.value)}
-              className="w-full border border-taupe/30 px-4 py-3 text-sm bg-white focus:outline-none focus:border-gold"
+              className={`${inputClass} bg-dark`}
               required
             >
-              <option value="">Choisir une chambre</option>
+              <option value="">Choisir un hébergement</option>
               {rooms.map((r) => (
                 <option key={r.slug} value={r.slug}>
-                  {r.name} &mdash; {r.subtitle} ({r.pricePerNight}&euro;/nuit)
+                  {r.name} — {r.subtitle} ({r.pricePerNight}€/nuit)
                 </option>
               ))}
             </select>
@@ -127,54 +134,49 @@ export default function BookingForm() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs tracking-wider uppercase text-charcoal-light mb-2">
-                Arrivée
-              </label>
+              <label className={labelClass}>Arrivée</label>
               <input
                 type="date"
                 min={today}
                 value={form.check_in}
                 onChange={(e) => update("check_in", e.target.value)}
-                className="w-full border border-taupe/30 px-4 py-3 text-sm focus:outline-none focus:border-gold"
+                className={inputClass}
                 required
               />
             </div>
             <div>
-              <label className="block text-xs tracking-wider uppercase text-charcoal-light mb-2">
-                Départ
-              </label>
+              <label className={labelClass}>Départ</label>
               <input
                 type="date"
                 min={form.check_in || today}
                 value={form.check_out}
                 onChange={(e) => update("check_out", e.target.value)}
-                className="w-full border border-taupe/30 px-4 py-3 text-sm focus:outline-none focus:border-gold"
+                className={inputClass}
                 required
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs tracking-wider uppercase text-charcoal-light mb-2">
-              Nombre de personnes
-            </label>
+            <label className={labelClass}>Personnes</label>
             <select
               value={form.num_guests}
               onChange={(e) => update("num_guests", Number(e.target.value))}
-              className="w-full border border-taupe/30 px-4 py-3 text-sm bg-white focus:outline-none focus:border-gold"
+              className={`${inputClass} bg-dark`}
             >
               <option value={1}>1 personne</option>
               <option value={2}>2 personnes</option>
+              <option value={3}>3 personnes</option>
             </select>
           </div>
 
           {nights > 0 && selectedRoom && (
-            <div className="bg-ivory p-4 text-sm">
-              <span className="text-charcoal-light">
+            <div className="border border-cream/10 p-5">
+              <span className="text-[13px] text-cream/40">
                 {nights} nuit{nights > 1 ? "s" : ""} &times;{" "}
                 {selectedRoom.pricePerNight}&euro; ={" "}
               </span>
-              <span className="font-serif text-lg text-charcoal">
+              <span className="font-serif text-2xl text-cream">
                 {total}&euro;
               </span>
             </div>
@@ -184,61 +186,55 @@ export default function BookingForm() {
             type="button"
             onClick={() => setStep(2)}
             disabled={!form.room_slug || !form.check_in || !form.check_out}
-            className="w-full bg-gold text-white py-3 text-sm tracking-wide hover:bg-taupe-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full text-[11px] tracking-luxury uppercase text-cream border border-cream/30 py-3.5 hover:bg-cream hover:text-dark transition-all duration-500 disabled:opacity-30 disabled:cursor-not-allowed"
           >
             Continuer
           </button>
         </div>
       )}
 
-      {/* Step 2: Guest info */}
+      {/* Step 2 */}
       {step === 2 && (
         <div className="space-y-6">
           <div>
-            <label className="block text-xs tracking-wider uppercase text-charcoal-light mb-2">
-              Nom complet
-            </label>
+            <label className={labelClass}>Nom complet</label>
             <input
               type="text"
               value={form.guest_name}
               onChange={(e) => update("guest_name", e.target.value)}
-              className="w-full border border-taupe/30 px-4 py-3 text-sm focus:outline-none focus:border-gold"
+              className={inputClass}
               required
             />
           </div>
           <div>
-            <label className="block text-xs tracking-wider uppercase text-charcoal-light mb-2">
-              Email
-            </label>
+            <label className={labelClass}>Email</label>
             <input
               type="email"
               value={form.guest_email}
               onChange={(e) => update("guest_email", e.target.value)}
-              className="w-full border border-taupe/30 px-4 py-3 text-sm focus:outline-none focus:border-gold"
+              className={inputClass}
               required
             />
           </div>
           <div>
-            <label className="block text-xs tracking-wider uppercase text-charcoal-light mb-2">
-              Téléphone
-            </label>
+            <label className={labelClass}>Téléphone</label>
             <input
               type="tel"
               value={form.guest_phone}
               onChange={(e) => update("guest_phone", e.target.value)}
-              className="w-full border border-taupe/30 px-4 py-3 text-sm focus:outline-none focus:border-gold"
+              className={inputClass}
               required
             />
           </div>
           <div>
-            <label className="block text-xs tracking-wider uppercase text-charcoal-light mb-2">
+            <label className={labelClass}>
               Demandes particulières (optionnel)
             </label>
             <textarea
               value={form.special_requests}
               onChange={(e) => update("special_requests", e.target.value)}
               rows={3}
-              className="w-full border border-taupe/30 px-4 py-3 text-sm focus:outline-none focus:border-gold resize-none"
+              className={`${inputClass} resize-none`}
             />
           </div>
 
@@ -246,15 +242,17 @@ export default function BookingForm() {
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="flex-1 border border-taupe/30 text-charcoal-light py-3 text-sm tracking-wide hover:bg-ivory transition-colors"
+              className="flex-1 text-[11px] tracking-luxury uppercase text-cream/50 border border-cream/15 py-3.5 hover:text-cream hover:border-cream/30 transition-all duration-300"
             >
               Retour
             </button>
             <button
               type="button"
               onClick={() => setStep(3)}
-              disabled={!form.guest_name || !form.guest_email || !form.guest_phone}
-              className="flex-1 bg-gold text-white py-3 text-sm tracking-wide hover:bg-taupe-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              disabled={
+                !form.guest_name || !form.guest_email || !form.guest_phone
+              }
+              className="flex-1 text-[11px] tracking-luxury uppercase text-cream border border-cream/30 py-3.5 hover:bg-cream hover:text-dark transition-all duration-500 disabled:opacity-30 disabled:cursor-not-allowed"
             >
               Continuer
             </button>
@@ -262,56 +260,58 @@ export default function BookingForm() {
         </div>
       )}
 
-      {/* Step 3: Recap & confirm */}
+      {/* Step 3 */}
       {step === 3 && (
         <div className="space-y-6">
-          <div className="bg-white p-6 border border-taupe/20 space-y-3 text-sm">
-            <h3 className="font-serif text-xl text-charcoal mb-4">
+          <div className="border border-cream/10 p-8 space-y-4 text-[13px]">
+            <p className="text-[10px] tracking-luxury uppercase text-gold-accent mb-4">
               Récapitulatif
-            </h3>
+            </p>
             <div className="flex justify-between">
-              <span className="text-charcoal-light">Chambre</span>
-              <span>{selectedRoom?.name}</span>
+              <span className="text-cream/40">Hébergement</span>
+              <span className="text-cream/70">{selectedRoom?.name}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-charcoal-light">Dates</span>
-              <span>
+              <span className="text-cream/40">Dates</span>
+              <span className="text-cream/70">
                 {form.check_in} &rarr; {form.check_out}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-charcoal-light">Durée</span>
-              <span>
+              <span className="text-cream/40">Durée</span>
+              <span className="text-cream/70">
                 {nights} nuit{nights > 1 ? "s" : ""}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-charcoal-light">Personnes</span>
-              <span>{form.num_guests}</span>
+              <span className="text-cream/40">Personnes</span>
+              <span className="text-cream/70">{form.num_guests}</span>
             </div>
-            <hr className="border-taupe/20" />
+            <div className="border-t border-cream/5 my-2" />
             <div className="flex justify-between">
-              <span className="text-charcoal-light">Nom</span>
-              <span>{form.guest_name}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-charcoal-light">Email</span>
-              <span>{form.guest_email}</span>
+              <span className="text-cream/40">Nom</span>
+              <span className="text-cream/70">{form.guest_name}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-charcoal-light">Téléphone</span>
-              <span>{form.guest_phone}</span>
+              <span className="text-cream/40">Email</span>
+              <span className="text-cream/70">{form.guest_email}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-cream/40">Téléphone</span>
+              <span className="text-cream/70">{form.guest_phone}</span>
             </div>
             {form.special_requests && (
               <div>
-                <span className="text-charcoal-light">Demandes : </span>
-                <span>{form.special_requests}</span>
+                <span className="text-cream/40">Demandes : </span>
+                <span className="text-cream/70">{form.special_requests}</span>
               </div>
             )}
-            <hr className="border-taupe/20" />
-            <div className="flex justify-between font-serif text-lg">
-              <span>Total</span>
-              <span>{total}&euro;</span>
+            <div className="border-t border-cream/5 my-2" />
+            <div className="flex justify-between items-baseline">
+              <span className="text-cream/40">Total</span>
+              <span className="font-serif text-2xl text-cream">
+                {total}&euro;
+              </span>
             </div>
           </div>
 
@@ -319,16 +319,16 @@ export default function BookingForm() {
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="flex-1 border border-taupe/30 text-charcoal-light py-3 text-sm tracking-wide hover:bg-ivory transition-colors"
+              className="flex-1 text-[11px] tracking-luxury uppercase text-cream/50 border border-cream/15 py-3.5 hover:text-cream hover:border-cream/30 transition-all duration-300"
             >
               Retour
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 bg-gold text-white py-3 text-sm tracking-wide hover:bg-taupe-dark transition-colors disabled:opacity-60"
+              className="flex-1 text-[11px] tracking-luxury uppercase text-cream border border-cream/30 py-3.5 hover:bg-cream hover:text-dark transition-all duration-500 disabled:opacity-50"
             >
-              {loading ? "Envoi en cours..." : "Confirmer la réservation"}
+              {loading ? "Envoi..." : "Confirmer"}
             </button>
           </div>
         </div>

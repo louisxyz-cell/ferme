@@ -5,24 +5,32 @@ import BookingForm from "@/components/BookingForm";
 export const metadata: Metadata = {
   title: "Réservation",
   description:
-    "Réservez votre séjour à La Ferme, maison d'hôtes de charme en Provence. Choisissez vos dates et votre chambre.",
+    "Réservez votre séjour à La Ferme, maison d'hôtes de charme à Forcalquier. Choisissez vos dates et votre hébergement.",
 };
 
 export default function ReservationPage() {
   return (
     <>
-      <section className="py-20 px-6 bg-ivory text-center">
-        <h1 className="font-serif text-4xl md:text-5xl text-charcoal mb-4">
+      <section className="pt-40 pb-20 px-8 text-center">
+        <p className="text-[10px] tracking-luxury uppercase text-gold-accent mb-6">
+          Votre séjour
+        </p>
+        <h1 className="font-serif text-5xl md:text-6xl font-light text-cream mb-6">
           Réservation
         </h1>
-        <p className="text-charcoal-light max-w-xl mx-auto">
-          Choisissez votre chambre et vos dates pour réserver votre séjour en
-          Provence.
+        <div className="divider mx-auto mb-8" />
+        <p className="text-[14px] text-cream/50 max-w-lg mx-auto leading-relaxed">
+          Choisissez votre hébergement et vos dates pour réserver votre séjour
+          en Haute-Provence.
         </p>
       </section>
 
-      <section className="py-16 px-6">
-        <Suspense fallback={<div className="text-center text-charcoal-light">Chargement...</div>}>
+      <section className="pb-32 px-8">
+        <Suspense
+          fallback={
+            <div className="text-center text-cream/40">Chargement...</div>
+          }
+        >
           <BookingForm />
         </Suspense>
       </section>

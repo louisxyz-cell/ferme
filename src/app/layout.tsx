@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
@@ -35,9 +36,9 @@ export const metadata: Metadata = {
     "Haute-Provence hébergement",
   ],
   openGraph: {
-    title: "La Ferme | Maison d'hôtes de charme en Provence",
+    title: "La Ferme | Maison d'hôtes de charme à Forcalquier",
     description:
-      "Chambres raffinées, matériaux nobles et authenticité provençale.",
+      "6 hébergements raffinés, piscine et terrasses privées en Haute-Provence.",
     type: "website",
     locale: "fr_FR",
   },
@@ -49,10 +50,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${playfair.variable} ${inter.variable}`}>
+    <html lang="fr" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col antialiased">
         <Navbar />
-        <main className="flex-1 pt-20">{children}</main>
+        <main className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ivory: #F5F0E8;
-  --color-ivory-light: #FAF8F4;
-  --color-taupe: #8B7E6A;
-  --color-taupe-dark: #6B5E4A;
-  --color-gold: #B8976A;
-  --color-gold-light: #D4B88C;
-  --color-charcoal: #2C2C2C;
-  --color-charcoal-light: #4A4A4A;
-  --font-serif: "Playfair Display", Georgia, serif;
+  --color-cream: #F0EBE3;
+  --color-cream-dark: #E0D8CC;
+  --color-stone: #B5A898;
+  --color-stone-dark: #8C7E6E;
+  --color-dark: #1A1A18;
+  --color-dark-soft: #2A2A28;
+  --color-dark-muted: #3A3A38;
+  --color-warm-white: #F7F5F0;
+  --color-gold-accent: #C4A265;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
 
@@ -18,32 +19,57 @@ html {
 }
 
 body {
-  background: var(--color-ivory-light);
-  color: var(--color-charcoal);
+  background: var(--color-dark);
+  color: var(--color-cream);
   font-family: var(--font-sans);
 }
 
-/* Fade-in animation on scroll */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Subtle fade-in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
+@keyframes fadeInSlow {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* Hero overlay gradient */
+.animate-fade-in {
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+.animate-fade-in-slow {
+  animation: fadeInSlow 2s ease-out forwards;
+}
+
+.animate-fade-in-delay {
+  animation: fadeIn 1.2s ease-out 0.3s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-delay-2 {
+  animation: fadeIn 1.2s ease-out 0.6s forwards;
+  opacity: 0;
+}
+
+/* Hero overlay */
 .hero-overlay {
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.1) 0%,
-    rgba(0, 0, 0, 0.4) 100%
+    rgba(26, 26, 24, 0.15) 0%,
+    rgba(26, 26, 24, 0.55) 100%
   );
+}
+
+/* Thin horizontal rule style */
+.divider {
+  width: 60px;
+  height: 1px;
+  background: var(--color-gold-accent);
+}
+
+/* Letter spacing for luxury feel */
+.tracking-luxury {
+  letter-spacing: 0.25em;
 }

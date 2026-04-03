@@ -4,47 +4,44 @@ import type { Room } from "@/lib/rooms";
 
 export default function RoomCard({ room }: { room: Room }) {
   return (
-    <div className="group bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+    <Link
+      href={`/chambres/${room.slug}`}
+      className="group block relative overflow-hidden"
+    >
       {/* Image */}
-      <div className="relative h-72 overflow-hidden">
+      <div className="relative h-80 overflow-hidden">
         <Image
           src={room.images[0]}
           alt={`${room.name} — ${room.subtitle}`}
           fill
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
+          className="object-cover group-hover:scale-105 transition-transform duration-700"
         />
-        {room.hasTerrasse && (
-          <span className="absolute top-4 left-4 bg-gold/90 text-white text-xs tracking-wide px-3 py-1">
-            Terrasse privée
-          </span>
-        )}
-      </div>
+        <div className="absolute inset-0 bg-dark/30 group-hover:bg-dark/40 transition-colors duration-500" />
 
-      <div className="p-8">
-        <h3 className="font-serif text-2xl text-charcoal mb-1">{room.name}</h3>
-        <p className="text-gold text-sm tracking-wide mb-2">{room.subtitle}</p>
-        <p className="text-charcoal-light text-xs mb-4">
-          {room.surface} m&sup2;
-          {room.quantity > 1 && ` · ${room.quantity} chambres disponibles`}
-        </p>
-        <p className="text-charcoal-light text-sm leading-relaxed mb-6 line-clamp-3">
-          {room.description}
-        </p>
+        {/* Overlay content */}
+        <div className="absolute inset-0 flex flex-col justify-end p-8">
+          {room.hasTerrasse && (
+            <span className="text-[9px] tracking-luxury uppercase text-gold-accent mb-3">
+              Terrasse privée
+            </span>
+          )}
+          <h3 className="font-serif text-3xl font-light text-cream mb-1">
+            {room.name}
+          </h3>
+          <p className="text-[12px] text-cream/60 mb-3">{room.subtitle}</p>
 
-        <div className="flex items-center justify-between">
-          <p className="text-charcoal">
-            <span className="text-xs text-charcoal-light">à partir de </span>
-            <span className="font-serif text-xl">{room.pricePerNight}&euro;</span>
-            <span className="text-sm text-charcoal-light"> / nuit</span>
-          </p>
-          <Link
-            href={`/chambres/${room.slug}`}
-            className="text-sm tracking-wide text-gold border border-gold px-5 py-2 hover:bg-gold hover:text-white transition-colors"
-          >
-            Découvrir
-          </Link>
+          <div className="flex items-center justify-between">
+            <p className="text-cream/80">
+              <span className="text-[11px] text-cream/50">dès </span>
+              <span className="font-serif text-xl">{room.pricePerNight}&euro;</span>
+              <span className="text-[11px] text-cream/50"> / nuit</span>
+            </p>
+            <span className="text-[10px] tracking-luxury uppercase text-cream/50 group-hover:text-cream transition-colors duration-300">
+              Découvrir &rarr;
+            </span>
+          </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

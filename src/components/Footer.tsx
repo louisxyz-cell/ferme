@@ -2,54 +2,87 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="bg-charcoal text-ivory/80 mt-auto">
-      <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
-        {/* Brand */}
-        <div>
-          <h3 className="font-serif text-2xl text-ivory mb-4">La Ferme</h3>
-          <p className="text-sm leading-relaxed">
-            Maison d&apos;hôtes de charme à Forcalquier, Haute-Provence.
-            6 hébergements, piscine et terrasses privées pour un séjour
-            d&apos;exception.
+    <footer className="bg-dark border-t border-cream/5">
+      <div className="max-w-7xl mx-auto px-8 py-20">
+        {/* Top section */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-16 mb-16">
+          {/* Brand */}
+          <div>
+            <h3 className="font-serif text-3xl font-light tracking-luxury uppercase text-cream mb-6">
+              La Ferme
+            </h3>
+            <p className="text-[13px] leading-relaxed text-cream/50">
+              Maison d&apos;hôtes de charme à Forcalquier,
+              Haute-Provence. Six hébergements, piscine et
+              terrasses privées.
+            </p>
+          </div>
+
+          {/* Navigation */}
+          <div>
+            <p className="text-[10px] tracking-luxury uppercase text-gold-accent mb-6">
+              Explorer
+            </p>
+            <ul className="space-y-3">
+              <li>
+                <Link
+                  href="/"
+                  className="text-[13px] text-cream/50 hover:text-cream transition-colors duration-300"
+                >
+                  Accueil
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/chambres"
+                  className="text-[13px] text-cream/50 hover:text-cream transition-colors duration-300"
+                >
+                  Nos hébergements
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/reservation"
+                  className="text-[13px] text-cream/50 hover:text-cream transition-colors duration-300"
+                >
+                  Réserver
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="text-[13px] text-cream/50 hover:text-cream transition-colors duration-300"
+                >
+                  Contact
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <p className="text-[10px] tracking-luxury uppercase text-gold-accent mb-6">
+              Contact
+            </p>
+            <ul className="space-y-3 text-[13px] text-cream/50">
+              <li>Forcalquier, Haute-Provence</li>
+              <li>France</li>
+              <li className="pt-2">contact@laferme-provence.com</li>
+              <li>+33 (0)4 00 00 00 00</li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom */}
+        <div className="border-t border-cream/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-[11px] text-cream/30">
+            &copy; {new Date().getFullYear()} La Ferme &mdash; Tous droits
+            réservés
+          </p>
+          <p className="text-[11px] text-cream/30">
+            Forcalquier, Alpes-de-Haute-Provence
           </p>
         </div>
-
-        {/* Navigation */}
-        <div>
-          <h4 className="text-gold text-sm font-semibold tracking-wider uppercase mb-4">
-            Navigation
-          </h4>
-          <ul className="space-y-2 text-sm">
-            <li>
-              <Link href="/" className="hover:text-gold transition-colors">Accueil</Link>
-            </li>
-            <li>
-              <Link href="/chambres" className="hover:text-gold transition-colors">Nos Chambres</Link>
-            </li>
-            <li>
-              <Link href="/reservation" className="hover:text-gold transition-colors">Réserver</Link>
-            </li>
-            <li>
-              <Link href="/contact" className="hover:text-gold transition-colors">Contact</Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* Contact */}
-        <div>
-          <h4 className="text-gold text-sm font-semibold tracking-wider uppercase mb-4">
-            Contact
-          </h4>
-          <ul className="space-y-2 text-sm">
-            <li>La Ferme, Forcalquier, Haute-Provence</li>
-            <li>contact@laferme-provence.com</li>
-            <li>+33 (0)4 00 00 00 00</li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="border-t border-ivory/10 text-center py-6 text-xs text-ivory/50">
-        &copy; {new Date().getFullYear()} La Ferme &mdash; Tous droits réservés
       </div>
     </footer>
   );
